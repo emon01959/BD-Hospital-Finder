@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'nearby_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -75,6 +76,8 @@ const hospitals = <Hospital>[
   Hospital(id: '10000663', code: '10000663', name: 'Akhaura Upazila Health Complex', nameBn: 'আখাউড়া উপজেলা স্বাস্থ্য কমপ্লেক্স', district: 'Brahmanbaria', division: 'Chattogram', address: 'Akhaura, Brahmanbaria', type: 'Upazila Health Complex'),
 ];
 
+const bangladeshDistricts = <String>['Bagerhat','Bandarban','Barguna','Barishal','Bhola','Bogura','Brahmanbaria','Chandpur','Chattogram','Chuadanga','Cox\'s Bazar','Cumilla','Dhaka','Dinajpur','Faridpur','Feni','Gaibandha','Gazipur','Gopalganj','Habiganj','Jamalpur','Jashore','Jhalokati','Jhenaidah','Joypurhat','Khagrachhari','Khulna','Kishoreganj','Kurigram','Kushtia','Lakshmipur','Lalmonirhat','Madaripur','Magura','Manikganj','Meherpur','Moulvibazar','Munshiganj','Mymensingh','Naogaon','Narail','Narayanganj','Narsingdi','Natore','Netrokona','Nilphamari','Noakhali','Pabna','Panchagarh','Patuakhali','Pirojpur','Rajbari','Rajshahi','Rangamati','Rangpur','Satkhira','Shariatpur','Sherpur','Sirajganj','Sunamganj','Sylhet','Tangail','Thakurgaon'];
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
   @override
@@ -87,10 +90,7 @@ class _HomePageState extends State<HomePage> {
   Set<String> _favorites = {};
   int _tab = 0;
 
-  List<String> get districts => [
-    'All',
-    ...hospitals.map((h) => h.district).toSet().toList()..sort(),
-  ];
+  List<String> get districts => ['All', ...bangladeshDistricts];
 
   @override
   void initState() {
@@ -119,7 +119,7 @@ class _HomePageState extends State<HomePage> {
       final matchesText = q.isEmpty || [
         h.name, h.nameBn, h.district, h.division, h.address, h.type,
       ].any((v) => v.toLowerCase().contains(q));
-      final matchesTab = _tab != 1 || _favorites.contains(h.id);
+      final matchesTab = _tab != 2 || _favorites.contains(h.id);
       return matchesDistrict && matchesText && matchesTab;
     }).toList();
   }
@@ -154,7 +154,7 @@ class _HomePageState extends State<HomePage> {
         ],
       ),
       body: SafeArea(
-        child: _tab == 2 ? const _AboutPage() : Column(
+        child: _tab == 3 ? const _AboutPage() : _tab == 1 ? const NearbyPage() : Column(
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
@@ -228,6 +228,7 @@ class _HomePageState extends State<HomePage> {
         onDestinationSelected: (value) => setState(() => _tab = value),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.local_hospital_outlined), selectedIcon: Icon(Icons.local_hospital), label: 'হাসপাতাল'),
+          NavigationDestination(icon: Icon(Icons.near_me_outlined), selectedIcon: Icon(Icons.near_me), label: 'কাছাকাছি'),
           NavigationDestination(icon: Icon(Icons.favorite_border), selectedIcon: Icon(Icons.favorite), label: 'পছন্দের'),
           NavigationDestination(icon: Icon(Icons.info_outline), label: 'তথ্য'),
         ],
@@ -362,7 +363,7 @@ class _AboutPage extends StatelessWidget {
     SizedBox(height: 12),
     Text('বাংলাদেশের হাসপাতাল ও স্বাস্থ্যসেবা প্রতিষ্ঠানের তথ্য সহজে খুঁজে পাওয়ার একটি সহায়ক অ্যাপ।', textAlign: TextAlign.center),
     SizedBox(height: 20),
-    Text('এই MVP-তে সরকারি DGHS Facility Registry-এর প্রকাশ্য তালিকা থেকে কিছু সক্রিয় হাসপাতাল ও স্বাস্থ্যসেবা প্রতিষ্ঠানের রেকর্ড যুক্ত হয়েছে। তালিকাটি এখনো সম্পূর্ণ নয়। ফোন, সেবা ও বর্তমান কার্যক্রম হাসপাতালের সঙ্গে যাচাই করুন। জরুরি অবস্থায় ৯৯৯ বা নিকটস্থ জরুরি বিভাগে যোগাযোগ করুন।', style: TextStyle(color: Colors.black54)),
+    Text('এই MVP-তে সরকারি DGHS Facility Registry-এর প্রকাশ্য তালিকা থেকে বাংলাদেশের ৬৪ জেলার ডিরেক্টরি এবং কিছু সক্রিয় স্বাস্থ্যসেবা প্রতিষ্ঠানের রেকর্ড যুক্ত হয়েছে। হাসপাতালের পূর্ণ তালিকা এখনো সম্পূর্ণ নয়। ফোন, সেবা ও বর্তমান কার্যক্রম হাসপাতালের সঙ্গে যাচাই করুন। জরুরি অবস্থায় ৯৯৯ বা নিকটস্থ জরুরি বিভাগে যোগাযোগ করুন।', style: TextStyle(color: Colors.black54)),
     SizedBox(height: 12),
     SelectableText(Hospital.sourceUrl, style: TextStyle(fontSize: 11, color: Color(0xFF087E8B))),
   ]);
