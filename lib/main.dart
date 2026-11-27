@@ -87,9 +87,9 @@ class _HomePageState extends State<HomePage> {
   Set<String> _favorites = {};
   int _tab = 0;
 
-  static const districts = [
-    'All', 'Dhaka', 'Chattogram', 'Rajshahi', 'Khulna',
-    'Barishal', 'Sylhet', 'Rangpur', 'Mymensingh',
+  List<String> get districts => [
+    'All',
+    ...hospitals.map((h) => h.district).toSet().toList()..sort(),
   ];
 
   @override
@@ -270,7 +270,7 @@ class HospitalCard extends StatelessWidget {
               const SizedBox(height: 7),
               Text('${hospital.district} • ${hospital.type}', style: const TextStyle(fontSize: 12, color: Color(0xFF087E8B))),
               const SizedBox(height: 5),
-              const Text('নমুনা তথ্য • যাচাই করা হয়নি', style: TextStyle(fontSize: 11, color: Colors.deepOrange)),
+              Text('DGHS রেজিস্ট্রি কোড: ${hospital.code}', style: const TextStyle(fontSize: 11, color: Colors.black54)),
             ])),
             IconButton(onPressed: onFavorite, icon: Icon(favorite ? Icons.favorite : Icons.favorite_border, color: favorite ? Colors.red : Colors.grey)),
           ]),
@@ -294,6 +294,13 @@ class HospitalDetailPage extends StatelessWidget {
     }
   }
 
+  Future<void> _openRegistry(BuildContext context) async {
+    final uri = Uri.parse(Hospital.sourceUrl);
+    if (!await launchUrl(uri, mode: LaunchMode.externalApplication) && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('সরকারি রেজিস্ট্রি খোলা যায়নি')));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -304,17 +311,18 @@ class HospitalDetailPage extends StatelessWidget {
         Text(hospital.nameBn, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
         Text(hospital.name, style: const TextStyle(color: Colors.black54)),
         const SizedBox(height: 14),
-        _InfoRow(icon: Icons.location_on_outlined, title: 'ঠিকানা', value: hospital.address),
+        _InfoRow(icon: Icons.location_on_outlined, title: 'ঠিকানা / এলাকা', value: hospital.address),
         _InfoRow(icon: Icons.map_outlined, title: 'জেলা / বিভাগ', value: '${hospital.district} / ${hospital.division}'),
-        _InfoRow(icon: Icons.category_outlined, title: 'ধরন', value: hospital.type),
-        _InfoRow(icon: Icons.category_outlined, title: 'রেজিস্ট্রিতে প্রতিষ্ঠানের ধরন', value: hospital.type),\n        _InfoRow(icon: Icons.verified_outlined, title: 'সরকারি রেজিস্ট্রি কোড', value: hospital.code),
+        _InfoRow(icon: Icons.category_outlined, title: 'রেজিস্ট্রিতে প্রতিষ্ঠানের ধরন', value: hospital.type),
+        _InfoRow(icon: Icons.verified_outlined, title: 'সরকারি রেজিস্ট্রি কোড', value: hospital.code),
         const SizedBox(height: 10),
-        const Text('ফোন নম্বর প্রকাশিত হয়নি বা যাচাই করা হয়নি।', style: TextStyle(color: Colors.deepOrange)),
+        const Text('ফোন নম্বর, সুনির্দিষ্ট সেবা ও বর্তমান কার্যক্রম আলাদাভাবে যাচাই করা হয়নি। যাওয়ার আগে হাসপাতালের সঙ্গে যোগাযোগ করে নিশ্চিত হন।', style: TextStyle(color: Colors.deepOrange)),
         const SizedBox(height: 18),
         FilledButton.icon(onPressed: () => _openMap(context), icon: const Icon(Icons.directions), label: const Text('Google Maps-এ খুঁজুন')),
         OutlinedButton.icon(onPressed: onFavorite, icon: Icon(favorite ? Icons.favorite : Icons.favorite_border), label: Text(favorite ? 'পছন্দ থেকে সরান' : 'পছন্দের তালিকায় রাখুন')),
+        TextButton.icon(onPressed: () => _openRegistry(context), icon: const Icon(Icons.open_in_new), label: const Text('সরকারি DGHS রেজিস্ট্রি দেখুন')),
         const SizedBox(height: 14),
-        const Text('তথ্য সতর্কতা: এই সংস্করণের রেকর্ডগুলো নমুনা। যাওয়ার আগে হাসপাতালের ঠিকানা, ফোন ও সেবা সংশ্লিষ্ট কর্তৃপক্ষের সঙ্গে যাচাই করুন।', style: TextStyle(fontSize: 12, color: Colors.black54)),
+        const Text('তথ্যসূত্র: স্বাস্থ্য মন্ত্রণালয় / DGHS Facility Registry. এই সংস্করণে সরকারি রেজিস্ট্রির প্রকাশ্য পৃষ্ঠায় দেখা কিছু সক্রিয় রেকর্ড যুক্ত করা হয়েছে; এটি সম্পূর্ণ জাতীয় তালিকা নয়। এটি জরুরি চিকিৎসা বা জাতীয় জরুরি সেবা ৯৯৯-এর বিকল্প নয়।', style: TextStyle(fontSize: 12, color: Colors.black54)),
       ]),
     );
   }
@@ -354,6 +362,6 @@ class _AboutPage extends StatelessWidget {
     SizedBox(height: 12),
     Text('বাংলাদেশের হাসপাতাল ও স্বাস্থ্যসেবা প্রতিষ্ঠানের তথ্য সহজে খুঁজে পাওয়ার একটি সহায়ক অ্যাপ।', textAlign: TextAlign.center),
     SizedBox(height: 20),
-    Text('এই MVP-র তালিকা সম্পূর্ণ নয় এবং নমুনা তথ্য দিয়ে তৈরি। এটি জরুরি চিকিৎসা পরামর্শ বা সরকারি জরুরি সেবার বিকল্প নয়। তথ্য ভুল বা পুরোনো মনে হলে ব্যবহার করার আগে সংশ্লিষ্ট হাসপাতালের সঙ্গে যাচাই করুন।', style: TextStyle(color: Colors.black54)),
+    Text('এই MVP-তে সরকারি DGHS Facility Registry-এর প্রকাশ্য তালিকা থেকে কিছু সক্রিয় হাসপাতাল ও স্বাস্থ্যসেবা প্রতিষ্ঠানের রেকর্ড যুক্ত হয়েছে। তালিকাটি এখনো সম্পূর্ণ নয়। ফোন, সেবা ও বর্তমান কার্যক্রম হাসপাতালের সঙ্গে যাচাই করুন। জরুরি অবস্থায় ৯৯৯ বা নিকটস্থ জরুরি বিভাগে যোগাযোগ করুন।', style: TextStyle(color: Colors.black54)),\n    SizedBox(height: 12),\n    SelectableText(Hospital.sourceUrl, style: TextStyle(fontSize: 11, color: Color(0xFF087E8B))),
   ]);
 }
