@@ -362,6 +362,8 @@ class _AboutPage extends StatelessWidget {
     SizedBox(height: 12),
     Text('বাংলাদেশের হাসপাতাল ও স্বাস্থ্যসেবা প্রতিষ্ঠানের তথ্য সহজে খুঁজে পাওয়ার একটি সহায়ক অ্যাপ।', textAlign: TextAlign.center),
     SizedBox(height: 20),
-    Text('এই MVP-তে সরকারি DGHS Facility Registry-এর প্রকাশ্য তালিকা থেকে কিছু সক্রিয় হাসপাতাল ও স্বাস্থ্যসেবা প্রতিষ্ঠানের রেকর্ড যুক্ত হয়েছে। তালিকাটি এখনো সম্পূর্ণ নয়। ফোন, সেবা ও বর্তমান কার্যক্রম হাসপাতালের সঙ্গে যাচাই করুন। জরুরি অবস্থায় ৯৯৯ বা নিকটস্থ জরুরি বিভাগে যোগাযোগ করুন।', style: TextStyle(color: Colors.black54)),\n    SizedBox(height: 12),\n    SelectableText(Hospital.sourceUrl, style: TextStyle(fontSize: 11, color: Color(0xFF087E8B))),
+    Text('এই MVP-তে সরকারি DGHS Facility Registry-এর প্রকাশ্য তালিকা থেকে কিছু সক্রিয় হাসপাতাল ও স্বাস্থ্যসেবা প্রতিষ্ঠানের রেকর্ড যুক্ত হয়েছে। তালিকাটি এখনো সম্পূর্ণ নয়। ফোন, সেবা ও বর্তমান কার্যক্রম হাসপাতালের সঙ্গে যাচাই করুন। জরুরি অবস্থায় ৯৯৯ বা নিকটস্থ জরুরি বিভাগে যোগাযোগ করুন।', style: TextStyle(color: Colors.black54)),
+    SizedBox(height: 12),
+    SelectableText(Hospital.sourceUrl, style: TextStyle(fontSize: 11, color: Color(0xFF087E8B))),
   ]);
 }
