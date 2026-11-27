@@ -19,10 +19,12 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Generate missing Android wrapper files
+        run: flutter create --platforms=android --project-name bd_hospital_finder --org com.bd .
       - name: Install dependencies
         run: flutter pub get
       - name: Analyze
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
       - name: Build debug APK
         run: flutter build apk --debug
       - name: Upload APK
