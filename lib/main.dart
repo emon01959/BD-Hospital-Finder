@@ -31,69 +31,48 @@ class HospitalFinderApp extends StatelessWidget {
 class Hospital {
   const Hospital({
     required this.id,
+    required this.code,
     required this.name,
     required this.nameBn,
     required this.district,
     required this.division,
     required this.address,
-    required this.phone,
     required this.type,
-    required this.services,
-    this.verified = false,
   });
 
-  final String id, name, nameBn, district, division, address, phone, type;
-  final List<String> services;
-  final bool verified;
+  final String id, code, name, nameBn, district, division, address, type;
+  static const sourceUrl =
+      'https://hris.mohfw.gov.bd/public/facility-registry/reports/organization-list';
 }
 
-// Illustrative starter data only. Records must be independently verified
-// before being presented as authoritative facility information.
+// Imported from the publicly visible DGHS / Ministry of Health Facility Registry.
+// Only records directly visible in the official registry pages are included here.
+// Phone numbers, coordinates and service availability are intentionally omitted
+// unless separately verified. This is a starter import, not the complete registry.
 const hospitals = <Hospital>[
-  Hospital(
-    id: 'sample-dhaka-01',
-    name: 'Dhaka Medical College Hospital',
-    nameBn: 'ঢাকা মেডিকেল কলেজ হাসপাতাল',
-    district: 'Dhaka',
-    division: 'Dhaka',
-    address: 'Secretariat Road, Dhaka',
-    phone: '',
-    type: 'Medical College Hospital',
-    services: ['Emergency', 'Outdoor', 'Indoor'],
-  ),
-  Hospital(
-    id: 'sample-dhaka-02',
-    name: 'National Institute of Traumatology and Orthopaedic Rehabilitation',
-    nameBn: 'জাতীয় অর্থোপেডিক হাসপাতাল ও পুনর্বাসন প্রতিষ্ঠান',
-    district: 'Dhaka',
-    division: 'Dhaka',
-    address: 'Sher-e-Bangla Nagar, Dhaka',
-    phone: '',
-    type: 'Specialized Hospital',
-    services: ['Orthopaedics', 'Emergency', 'Rehabilitation'],
-  ),
-  Hospital(
-    id: 'sample-chattogram-01',
-    name: 'Chittagong Medical College Hospital',
-    nameBn: 'চট্টগ্রাম মেডিকেল কলেজ হাসপাতাল',
-    district: 'Chattogram',
-    division: 'Chattogram',
-    address: 'Panchlaish, Chattogram',
-    phone: '',
-    type: 'Medical College Hospital',
-    services: ['Emergency', 'Outdoor', 'Indoor'],
-  ),
-  Hospital(
-    id: 'sample-rajshahi-01',
-    name: 'Rajshahi Medical College Hospital',
-    nameBn: 'রাজশাহী মেডিকেল কলেজ হাসপাতাল',
-    district: 'Rajshahi',
-    division: 'Rajshahi',
-    address: 'Medical College Road, Rajshahi',
-    phone: '',
-    type: 'Medical College Hospital',
-    services: ['Emergency', 'Outdoor', 'Indoor'],
-  ),
+  Hospital(id: '10000006', code: '10000006', name: 'National Institute Of Cancer Research And Hospital (NICR&H)', nameBn: 'জাতীয় ক্যান্সার গবেষণা ইনস্টিটিউট ও হাসপাতাল', district: 'Dhaka', division: 'Dhaka', address: 'Mohakhali, Dhaka', type: 'Postgraduate Institute & Hospital'),
+  Hospital(id: '10000007', code: '10000007', name: 'National Institute Of Cardiovascular Disease (NICVD)', nameBn: 'জাতীয় হৃদরোগ ইনস্টিটিউট', district: 'Dhaka', division: 'Dhaka', address: 'Sher-e-Bangla Nagar, Dhaka', type: 'Postgraduate Institute & Hospital'),
+  Hospital(id: '10000008', code: '10000008', name: 'National Institute of Diseases of the Chest & Hospital (NIDCH)', nameBn: 'জাতীয় বক্ষব্যাধি ইনস্টিটিউট ও হাসপাতাল', district: 'Dhaka', division: 'Dhaka', address: 'Dhaka', type: 'Postgraduate Institute & Hospital'),
+  Hospital(id: '10000009', code: '10000009', name: 'National Institute of Kidney Disease and Urology (NIKDU)', nameBn: 'জাতীয় কিডনি ডিজিজেজ এন্ড ইউরোলজি ইনস্টিটিউট', district: 'Dhaka', division: 'Dhaka', address: 'Sher-e-Bangla Nagar, Dhaka', type: 'Postgraduate Institute & Hospital'),
+  Hospital(id: '10000010', code: '10000010', name: 'National Institute Of Mental Health (NIMH)', nameBn: 'জাতীয় মানসিক স্বাস্থ্য ইনস্টিটিউট', district: 'Dhaka', division: 'Dhaka', address: 'Sher-e-Bangla Nagar, Dhaka', type: 'Postgraduate Institute & Hospital'),
+  Hospital(id: '10000011', code: '10000011', name: 'National Institute Of Ophthalmology (NIO)', nameBn: 'জাতীয় চক্ষু বিজ্ঞান ইনস্টিটিউট ও হাসপাতাল', district: 'Dhaka', division: 'Dhaka', address: 'Mohammadpur, Dhaka', type: 'Postgraduate Institute & Hospital'),
+  Hospital(id: '10000013', code: '10000013', name: 'National Institute of Traumatology and Orthopaedic Rehabilitation (NITOR)', nameBn: 'জাতীয় অর্থোপেডিক হাসপাতাল ও পুনর্বাসন প্রতিষ্ঠান (নিটোর)', district: 'Dhaka', division: 'Dhaka', address: 'Sher-e-Bangla Nagar, Dhaka', type: 'Postgraduate Institute & Hospital'),
+  Hospital(id: '10000014', code: '10000014', name: 'National Center For Control Of Rheumatic Fever & Heart Disease', nameBn: 'জাতীয় বাতজ্বর ও হৃদরোগ নিয়ন্ত্রণ কেন্দ্র', district: 'Dhaka', division: 'Dhaka', address: 'Dhaka', type: 'Specialized Health Center'),
+  Hospital(id: '10000020', code: '10000020', name: 'Bangladesh Secretariat Clinic', nameBn: 'বাংলাদেশ সচিবালয় ক্লিনিক', district: 'Dhaka', division: 'Dhaka', address: 'Paltan, Dhaka', type: 'Other Hospital'),
+  Hospital(id: '10000024', code: '10000024', name: 'National Asthma Center', nameBn: 'জাতীয় অ্যাজমা সেন্টার', district: 'Dhaka', division: 'Dhaka', address: 'Mohakhali, Dhaka', type: 'Specialized Health Center'),
+  Hospital(id: '10000028', code: '10000028', name: 'Dhaka Dental College Hospital', nameBn: 'ঢাকা ডেন্টাল কলেজ হাসপাতাল', district: 'Dhaka', division: 'Dhaka', address: 'Mirpur, Dhaka', type: 'Dental College Hospital'),
+  Hospital(id: '10000031', code: '10000031', name: 'Dhaka Leprosy Hospital', nameBn: 'ঢাকা কুষ্ঠ হাসপাতাল', district: 'Dhaka', division: 'Dhaka', address: 'Dhaka', type: 'Leprosy Hospital'),
+  Hospital(id: '10000033', code: '10000033', name: 'Dhaka Medical College Hospital', nameBn: 'ঢাকা মেডিকেল কলেজ হাসপাতাল', district: 'Dhaka', division: 'Dhaka', address: 'Shahbag, Dhaka', type: 'Medical College Hospital'),
+  Hospital(id: '10000034', code: '10000034', name: 'Sarkari Karmachari Hospital', nameBn: 'সরকারি কর্মচারী হাসপাতাল', district: 'Dhaka', division: 'Dhaka', address: 'Fulbaria, Dhaka', type: 'Special Purpose Hospital'),
+  Hospital(id: '10000051', code: '10000051', name: 'Shaheed Suhrawardy Medical College Hospital', nameBn: 'শহীদ সোহরাওয়ার্দী মেডিকেল কলেজ হাসপাতাল', district: 'Dhaka', division: 'Dhaka', address: 'Dhaka', type: 'Medical College Hospital'),
+  Hospital(id: '10000054', code: '10000054', name: 'Shyamoli 250 Bed TB Hospital', nameBn: '২৫০ শয্যা বিশিষ্ট যক্ষ্মা হাসপাতাল', district: 'Dhaka', division: 'Dhaka', address: 'Shyamoli, Dhaka', type: 'Specialized Hospital'),
+  Hospital(id: '10000056', code: '10000056', name: 'Sir Salimullah Medical College Mitford Hospital', nameBn: 'স্যার সলিমুল্লাহ মেডিকেল কলেজ মিটফোর্ড হাসপাতাল', district: 'Dhaka', division: 'Dhaka', address: 'Kotwali, Dhaka', type: 'Medical College Hospital'),
+  Hospital(id: '10000057', code: '10000057', name: 'Tejgaon Health Complex', nameBn: 'তেজগাঁও স্বাস্থ্য কমপ্লেক্স', district: 'Dhaka', division: 'Dhaka', address: 'Tejgaon, Dhaka', type: '31-bed Hospital'),
+  Hospital(id: '10000058', code: '10000058', name: 'TB Control And Training Institute', nameBn: 'টিবি কন্ট্রোল এন্ড ট্রেনিং ইনস্টিটিউট', district: 'Dhaka', division: 'Dhaka', address: 'Kotwali, Dhaka', type: 'Chest Disease Hospital'),
+  Hospital(id: '10000409', code: '10000409', name: 'Trishal Upazila Health Complex', nameBn: 'ত্রিশাল উপজেলা স্বাস্থ্য কমপ্লেক্স', district: 'Mymensingh', division: 'Mymensingh', address: 'Trishal, Mymensingh', type: 'Upazila Health Complex'),
+  Hospital(id: '10000660', code: '10000660', name: 'Ruma Upazila Health Complex', nameBn: 'রুমা উপজেলা স্বাস্থ্য কমপ্লেক্স', district: 'Bandarban', division: 'Chattogram', address: 'Ruma, Bandarban', type: 'Upazila Health Complex'),
+  Hospital(id: '10000661', code: '10000661', name: 'Thanchi Upazila Health Complex', nameBn: 'থানচি উপজেলা স্বাস্থ্য কমপ্লেক্স', district: 'Bandarban', division: 'Chattogram', address: 'Thanchi, Bandarban', type: 'Upazila Health Complex'),
+  Hospital(id: '10000663', code: '10000663', name: 'Akhaura Upazila Health Complex', nameBn: 'আখাউড়া উপজেলা স্বাস্থ্য কমপ্লেক্স', district: 'Brahmanbaria', division: 'Chattogram', address: 'Akhaura, Brahmanbaria', type: 'Upazila Health Complex'),
 ];
 
 class HomePage extends StatefulWidget {
@@ -328,7 +307,7 @@ class HospitalDetailPage extends StatelessWidget {
         _InfoRow(icon: Icons.location_on_outlined, title: 'ঠিকানা', value: hospital.address),
         _InfoRow(icon: Icons.map_outlined, title: 'জেলা / বিভাগ', value: '${hospital.district} / ${hospital.division}'),
         _InfoRow(icon: Icons.category_outlined, title: 'ধরন', value: hospital.type),
-        _InfoRow(icon: Icons.medical_services_outlined, title: 'সেবা', value: hospital.services.join(', ')),
+        _InfoRow(icon: Icons.category_outlined, title: 'রেজিস্ট্রিতে প্রতিষ্ঠানের ধরন', value: hospital.type),\n        _InfoRow(icon: Icons.verified_outlined, title: 'সরকারি রেজিস্ট্রি কোড', value: hospital.code),
         const SizedBox(height: 10),
         const Text('ফোন নম্বর প্রকাশিত হয়নি বা যাচাই করা হয়নি।', style: TextStyle(color: Colors.deepOrange)),
         const SizedBox(height: 18),
